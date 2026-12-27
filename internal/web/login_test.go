@@ -173,13 +173,14 @@ func TestLogout_RevokesTheSession(t *testing.T) {
 		t.Fatalf("Sessions.Lookup() after logout error = %v, want ErrInvalidSession", err)
 	}
 
+	// The root is 200 for anyone now, so the status proves nothing: the body
+	// must be the landing page, not a dashboard or the claim form.
 	home := request(t, h, http.MethodGet, host, "/", nil, sessionCookie)
-	home.Body.Close() //nolint:errcheck // httptest body close cannot fail
-	if home.StatusCode != http.StatusSeeOther {
-		t.Fatalf("home status after logout = %d, want 303 (redirect to /login)", home.StatusCode)
+	if home.StatusCode != http.StatusOK {
+		t.Fatalf("home status after logout = %d, want 200 (the landing page)", home.StatusCode)
 	}
-	if got := home.Header.Get("Location"); got != "/login" {
-		t.Errorf("home Location after logout = %q, want %q", got, "/login")
+	if body := readBody(t, home); !strings.Contains(body, `<form method="post" action="/login"`) {
+		t.Errorf("home body after logout = %q, want the landing page", body)
 	}
 }
 
@@ -349,18 +350,22 @@ func TestLoginComplete_RevokesIncomingSession(t *testing.T) {
 		t.Fatalf("Sessions.Lookup() with the old cookie error = %v, want ErrInvalidSession", err)
 	}
 	home := request(t, h, http.MethodGet, host, "/", nil, cookieA)
-	home.Body.Close() //nolint:errcheck // httptest body close cannot fail
-	if home.StatusCode != http.StatusSeeOther {
-		t.Errorf("home status with the old cookie = %d, want 303 (redirect to /login)", home.StatusCode)
+	if home.StatusCode != http.StatusOK {
+		t.Errorf("home status with the old cookie = %d, want 200 (the landing page)", home.StatusCode)
+	}
+	if body := readBody(t, home); !strings.Contains(body, `<form method="post" action="/login"`) {
+		t.Errorf("home body with the old cookie = %q, want the landing page", body)
 	}
 
 	if _, err := srv.Sessions.Lookup(t.Context(), cookieB.Value); err != nil {
 		t.Fatalf("Sessions.Lookup() with the new cookie error = %v, want nil", err)
 	}
 	home = request(t, h, http.MethodGet, host, "/", nil, cookieB)
-	home.Body.Close() //nolint:errcheck // httptest body close cannot fail
 	if home.StatusCode != http.StatusOK {
 		t.Errorf("home status with the new cookie = %d, want 200", home.StatusCode)
+	}
+	if body := readBody(t, home); strings.Contains(body, `<form method="post" action="/login"`) {
+		t.Errorf("home body with the new cookie = %q, want a signed-in screen, not the landing page", body)
 	}
 }
 
