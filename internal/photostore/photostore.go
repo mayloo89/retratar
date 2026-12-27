@@ -110,7 +110,7 @@ func (s *Store) Save(key string, jpeg []byte) error {
 	}
 	// CreateTemp makes the file 0600; the group read bit is for whoever backs
 	// the volume up.
-	if err := os.Chmod(tmpName, fileMode); err != nil {
+	if err := os.Chmod(tmpName, fileMode); err != nil { //nolint:gosec // G302: 0640 on purpose, the group read bit is for backups.
 		cleanup()
 		return fmt.Errorf("photostore: chmod: %w", err)
 	}
