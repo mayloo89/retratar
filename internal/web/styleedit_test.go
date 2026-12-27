@@ -430,6 +430,8 @@ func TestStyleBox_RendersEachRow(t *testing.T) {
 		}
 		prev = at
 	}
+	// And the name form is inside the Tu cuenta box, not merely after its title.
+	wantContains(t, sectionOf(home, "cuenta"), `action="/name"`, `id="nombre"`)
 
 	// Every default slot shows the current mood's default and no Restablecer.
 	for _, slot := range style.Slots() {

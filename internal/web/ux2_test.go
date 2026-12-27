@@ -28,14 +28,22 @@ func TestWordmark_ShowsTheFavicon(t *testing.T) {
 	c := e.signUp(t, "ana@example.com", "ana", false)
 
 	mark := `<a class="mark" href="/"><img src="/favicon.svg" width="20" height="20" alt="">retratar</a>`
+	// An error page wears the wordmark too, so check each screen answered as
+	// itself first: a broken page must not pass for a working one.
 	for _, path := range []string{"/", "/account/delete", "/privacy", "/sign/ana"} {
-		wantContains(t, string(e.status(t, appHost, path, c).Body), mark)
+		r := e.status(t, appHost, path, c)
+		wantStatus(t, r, http.StatusOK)
+		wantContains(t, string(r.Body), mark)
 	}
 	// Signed out: the landing page and the login form.
 	for _, path := range []string{"/", "/login"} {
-		wantContains(t, string(e.status(t, appHost, path).Body), mark)
+		r := e.status(t, appHost, path)
+		wantStatus(t, r, http.StatusOK)
+		wantContains(t, string(r.Body), mark)
 	}
-	wantContains(t, string(e.status(t, appHost, "/nada-de-nada").Body), `<img src="/favicon.svg" width="20" height="20" alt="">retratar`)
+	r := e.status(t, appHost, "/nada-de-nada")
+	wantStatus(t, r, http.StatusNotFound)
+	wantContains(t, string(r.Body), `<img src="/favicon.svg" width="20" height="20" alt="">retratar`)
 }
 
 func TestDashboard_StyleFoldOpensWhenThereIsSomethingToShow(t *testing.T) {
