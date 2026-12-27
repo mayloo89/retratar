@@ -26,7 +26,7 @@ const (
 	keyBytes = 16 // 128 bits of randomness
 	keyLen   = 26 // base32 of 16 bytes, unpadded: ceil(16*8/5)
 
-	fileMode = 0o640
+	fileMode = 0o600
 	dirMode  = 0o750
 	ext      = ".jpg"
 )
@@ -108,9 +108,10 @@ func (s *Store) Save(key string, jpeg []byte) error {
 		cleanup()
 		return fmt.Errorf("photostore: close: %w", err)
 	}
-	// CreateTemp makes the file 0600; the group read bit is for whoever backs
-	// the volume up.
-	if err := os.Chmod(tmpName, fileMode); err != nil { //nolint:gosec // G302: 0640 on purpose, the group read bit is for backups.
+	// Owner-only. CreateTemp already makes the file 0600 on Unix; setting it
+	// here keeps the mode explicit. The backup reads the volume as the app's
+	// own uid (deploy/backup.sh), so no group bit is needed.
+	if err := os.Chmod(tmpName, fileMode); err != nil {
 		cleanup()
 		return fmt.Errorf("photostore: chmod: %w", err)
 	}

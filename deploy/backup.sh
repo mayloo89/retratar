@@ -105,7 +105,7 @@ docker exec "$PG_CONTAINER" pg_dump -U "$PG_USER" -d "$PG_DB" -Fc |
   encrypt --output "$tmp_db" ||
   die "database dump failed"
 
-# 4. Photos, as the app's uid so the 0640 files are readable without root, and
+# 4. Photos, as the app's uid so the owner-only files are readable without root, and
 # streamed to stdout so no root-owned file lands on the host.
 docker run --rm --user 65532:65532 --network none -v "$PHOTOS_VOLUME":/p:ro alpine:3 \
   tar czf - -C /p . |
