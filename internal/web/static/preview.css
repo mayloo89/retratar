@@ -16,7 +16,7 @@
 	padding: 10px 12px;
 	background: #111;
 	color: #fff;
-	font: 14px/1.4 Verdana, Geneva, "DejaVu Sans", sans-serif;
+	font: 0.875rem/1.4 Verdana, Geneva, "DejaVu Sans", sans-serif;
 }
 
 .pv-bar p {
@@ -27,7 +27,7 @@
 .pv-bar button {
 	min-height: 44px;
 	padding: 6px 14px;
-	font: bold 14px/1.2 "Trebuchet MS", "Lucida Grande", sans-serif;
+	font: bold 0.875rem/1.2 "Trebuchet MS", "Lucida Grande", sans-serif;
 	border-radius: 0;
 	cursor: pointer;
 }

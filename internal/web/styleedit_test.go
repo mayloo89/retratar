@@ -336,7 +336,7 @@ func TestStyleSubmit_InvalidInputIs422AndKeepsTheStoredStyle(t *testing.T) {
 				f.Set("action", action)
 				r := e.form(t, c, "/style", f)
 				wantStatus(t, r, http.StatusUnprocessableEntity)
-				wantContains(t, string(r.Body), `<p role="alert">No pudimos guardar ese estilo. Probá de nuevo.</p>`)
+				wantContains(t, string(r.Body), `<p role="alert" id="style-error">No pudimos guardar ese estilo. Probá de nuevo.</p>`)
 				// The box keeps showing what is stored.
 				wantContains(t, string(r.Body), `name="c_bg" value="#ff00cc"`)
 			})

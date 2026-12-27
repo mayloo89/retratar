@@ -430,7 +430,7 @@ func TestPhotoUpload_OncePerDay(t *testing.T) {
 	if strings.Contains(home, `action="/photo" enctype`) {
 		t.Error("dashboard still offers the upload form after today's upload")
 	}
-	if !strings.Contains(home, msgToday) {
+	if !strings.Contains(home, "Ya cambiaste tu foto hoy. Si la quitás") {
 		t.Error("dashboard does not explain the daily limit")
 	}
 	if got := e.files(t); len(got) != 1 {
@@ -587,7 +587,7 @@ func TestPhotoUpload_Errors(t *testing.T) {
 				t.Errorf("store has %v, want no new file", got)
 			}
 			// A failed upload must not use up the day.
-			if home := e.home(t, c); strings.Contains(home, msgToday) {
+			if home := e.home(t, c); strings.Contains(home, "Ya cambiaste tu foto hoy.") {
 				t.Error("a rejected upload counted as today's upload")
 			}
 		})
@@ -934,7 +934,7 @@ func TestPhotoBox_ShownToOwnersWhoLostUploadRights(t *testing.T) {
 			t.Errorf("dashboard does not contain %q", want)
 		}
 	}
-	for _, banned := range []string{`name="photo"`, `action="/photo" enctype`, msgToday, "Subir foto"} {
+	for _, banned := range []string{`name="photo"`, `action="/photo" enctype`, "Ya cambiaste tu foto hoy.", "Subir foto"} {
 		if strings.Contains(home, banned) {
 			t.Errorf("dashboard contains %q, want it absent without upload rights", banned)
 		}
@@ -1015,4 +1015,36 @@ func TestPage_PhotoRemoved(t *testing.T) {
 	if body := string(e.status(t, anaHost, "/").Body); strings.Contains(body, "blk-photo") {
 		t.Error("page still shows the photo after removal")
 	}
+}
+
+// Once today's upload is spent, the box says when the next one is possible,
+// and warns that removing the photo does not give it back.
+func TestPhotoBox_WarnsBeforeRemovingTodaysPhoto(t *testing.T) {
+	const (
+		warning = "Ya cambiaste tu foto hoy. Si la quitás, vas a poder subir otra recién mañana."
+		noPhoto = "Ya cambiaste tu foto hoy. Mañana podés subir otra."
+	)
+	e := newPhotoEnv(t)
+	c := e.signUp(t, "ana@example.com", "ana", true)
+	check := func(step string, wantWarning, wantNoPhoto bool) {
+		t.Helper()
+		home := e.home(t, c)
+		if got := strings.Contains(home, warning); got != wantWarning {
+			t.Errorf("%s: removal warning shown = %t, want %t", step, got, wantWarning)
+		}
+		if got := strings.Contains(home, noPhoto); got != wantNoPhoto {
+			t.Errorf("%s: plain line shown = %t, want %t", step, got, wantNoPhoto)
+		}
+	}
+	check("no photo yet", false, false)
+
+	wantStatus(t, e.upload(t, c, testJPEG(t, 40, 20)), http.StatusSeeOther)
+	check("uploaded today", true, false)
+
+	e.clock.Set(e.clock.Now().Add(24 * time.Hour))
+	check("next day", false, false)
+
+	e.clock.Set(e.clock.Now().Add(-24 * time.Hour))
+	wantStatus(t, e.post(t, c, "/photo/remove", "application/x-www-form-urlencoded", strings.NewReader("")), http.StatusSeeOther)
+	check("removed today", false, true)
 }
