@@ -24,6 +24,13 @@
 	font-weight: bold;
 }
 
+/* On its own line, under the sentence; the buttons wrap below it. */
+.pv-bar .pv-warn {
+	flex-basis: 100%;
+	color: #ffd75e;
+	font-weight: normal;
+}
+
 .pv-bar button {
 	min-height: 44px;
 	padding: 6px 14px;

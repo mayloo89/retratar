@@ -23,7 +23,8 @@
 <body class="mood-{{.MoodClass}}{{if .OwnMoodBox}} own-mood-box{{end}}">
 {{if .Preview}}<form class="pv-bar" method="post" action="/style">
 <p>Así se va a ver tu página.</p>
-{{range .PreviewFields}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">
+{{if .PreviewUnreadable}}<p class="pv-warn">Ojo: con estos colores, el texto de tu página casi no se ve.</p>
+{{end}}{{range .PreviewFields}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">
 {{end}}<button class="pv-publish" name="action" value="publish">Publicar</button>
 <button class="pv-edit" name="action" value="edit">Seguir cambiando</button>
 </form>

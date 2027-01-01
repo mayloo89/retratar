@@ -89,8 +89,12 @@ type styleBox struct {
 	Error   string
 	// Custom is true when any slot is customised, for the fold's summary.
 	Custom bool
-	// Open unfolds the box: after the owner published, hit an error, or has a
-	// draft to keep editing. A plain visit finds it closed.
+	// Unreadable is true when some text of a page with the draft would be hard
+	// to read under some mood; the box warns, and still lets it be published.
+	Unreadable bool
+	// Open unfolds the box: after the owner published, hit an error, has a
+	// draft to keep editing, or has published a style that is hard to read.
+	// Otherwise a plain visit finds it closed.
 	Open bool
 }
 
@@ -117,7 +121,7 @@ type fontOption struct {
 // styleBoxFor builds the box for the draft, against the mood whose defaults
 // the uncustomised slots show.
 func styleBoxFor(draft, stored style.Style, moodKey, errMsg string) styleBox {
-	box := styleBox{KeepsMoodBox: !draft.OwnMoodBox, Unsaved: !draft.Equal(stored), Error: errMsg}
+	box := styleBox{KeepsMoodBox: !draft.OwnMoodBox, Unsaved: !draft.Equal(stored), Error: errMsg, Unreadable: draft.Unreadable()}
 	for _, slot := range style.Slots() {
 		row := styleColorRow{Key: slot.Key, Label: slot.Label, Hex: style.Default(slot.Key, moodKey)}
 		if c, ok := draft.Colors[slot.Key]; ok {
@@ -282,7 +286,8 @@ func (s *Server) renderAppHomeMessages(w http.ResponseWriter, r *http.Request, s
 			moodKey = data.MoodClass
 		}
 		data.Style = styleBoxFor(draft, stored, moodKey, msgs.Style)
-		data.Style.Open = msgs.Notice.Box == "estilo" || msgs.Style != "" || msgs.Draft != nil || data.Style.Unsaved
+		data.Style.Open = msgs.Notice.Box == "estilo" || msgs.Style != "" || msgs.Draft != nil || data.Style.Unsaved ||
+			stored.Unreadable()
 	}
 
 	s.renderTemplate(w, status, "app_home.html", data)

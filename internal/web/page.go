@@ -94,6 +94,8 @@ type pageData struct {
 	Preview       bool
 	PreviewCSSURL string
 	PreviewFields []hiddenField
+	// PreviewUnreadable makes the bar warn that the draft is hard to read.
+	PreviewUnreadable bool
 }
 
 // hiddenField is one hidden input of the preview bar.

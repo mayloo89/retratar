@@ -212,6 +212,7 @@ func (s *Server) renderStylePreview(w http.ResponseWriter, r *http.Request, u us
 	data.Preview = true
 	data.PreviewCSSURL = "/style/preview.css?" + previewQuery(draft).Encode()
 	data.PreviewFields = previewFields(draft, moodKey)
+	data.PreviewUnreadable = draft.Unreadable()
 	s.renderTemplate(w, http.StatusOK, "page.html", data)
 }
 

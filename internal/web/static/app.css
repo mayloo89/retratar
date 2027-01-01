@@ -113,6 +113,14 @@ input:focus-visible, textarea:focus-visible { outline-offset: 1px; border-color:
   color: var(--mood-fg); background: var(--tint);
   border: 1px solid var(--rule); border-left: 4px solid var(--mood-fg); }
 
+/* "Tu estilo" when the colours are hard to read: a warning, not an error, so
+   it takes the notice's look rather than the alert's. Ink, not the mood
+   colour, to stay readable whatever the mood; the border is text-coloured
+   under forced colours on its own. */
+.warn { margin: 12px 0 0; padding: 8px 10px; font-size: 0.875rem;
+  color: var(--ink); background: var(--tint);
+  border: 1px solid var(--rule); border-left: 4px solid var(--ink); }
+
 /* Mood picker: twelve radios, each wearing its own mood. */
 fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .moods { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 6px; }

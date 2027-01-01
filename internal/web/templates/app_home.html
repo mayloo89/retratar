@@ -89,7 +89,8 @@ aria-describedby="photo-help{{if .PhotoError}} photo-error{{end}}"{{if .PhotoErr
 {{if .Custom}}<button class="quiet" name="reset" value="{{.Reset}}" aria-label="Restablecer {{.Label}}">Restablecer</button>{{end}}</li>
 {{end}}</ul>
 <div class="check"><label><input type="checkbox" name="own_mood_box" value="no"{{if .Style.KeepsMoodBox}} checked{{end}}> El recuadro «cómo estoy» usa los colores de tu estado</label></div>
-<div class="actions"><button name="action" value="preview">Ver cómo queda</button><button class="quiet" name="action" value="publish">Publicar</button></div>
+{{if .Style.Unreadable}}<p class="warn" id="style-warn">Ojo: con estos colores, el texto de tu página casi no se ve.</p>
+{{end}}<div class="actions"><button name="action" value="preview">Ver cómo queda</button><button class="quiet" name="action" value="publish"{{if .Style.Unreadable}} aria-describedby="style-warn"{{end}}>Publicar</button></div>
 </form>
 {{with .Style.Error}}<p role="alert" id="style-error">{{.}}</p>{{end}}
 </div>
