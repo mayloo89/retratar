@@ -17,11 +17,12 @@
 {{if .CanSign}}
 <form method="post" action="/sign/{{.Handle}}">
 <div class="field"><label for="body">Tu mensaje</label>
-<textarea id="body" name="body" maxlength="280" rows="5" required>{{.Body}}</textarea>
-<p class="help">Hasta 280 caracteres. Va a aparecer en la página de {{.Name}}, con tu dirección.</p></div>
+<textarea id="body" name="body" maxlength="280" rows="5" required
+aria-describedby="body-help{{if .Error}} body-error{{end}}"{{if .Error}} aria-invalid="true" autofocus{{end}}>{{.Body}}</textarea>
+<p class="help" id="body-help">Hasta 280 caracteres. Va a aparecer en la página de {{.Name}}, con tu dirección.</p></div>
 <div class="actions"><button type="submit">Firmar</button></div>
 </form>
-{{with .Error}}<p role="alert">{{.}}</p>{{end}}
+{{with .Error}}<p role="alert" id="body-error">{{.}}</p>{{end}}
 <p class="back"><a href="{{.PageURL}}">Volver a la página de {{.Handle}}</a></p>
 {{else}}
 <p>{{.Message}}</p>

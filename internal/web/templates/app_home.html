@@ -26,44 +26,45 @@
 <p>Todavía no elegiste cómo estás.</p>
 {{end}}
 <form method="post" action="/mood">
-<fieldset><legend>¿Cómo estás?</legend>
+<fieldset{{if and .Error (not .NoteError)}} aria-describedby="mood-error"{{end}}><legend>¿Cómo estás?</legend>
 <div class="moods">
 {{range .MoodOptions}}<label class="mood-{{.Key}}"><input type="radio" name="mood_key" value="{{.Key}}"{{if .Selected}} checked{{end}} required>{{.Label}}</label>
 {{end}}</div>
 </fieldset>
 <div class="field"><label for="note">Una nota (opcional)</label>
-<textarea class="note" id="note" name="note" maxlength="60" rows="2">{{.MoodNote}}</textarea>
-<p class="help">Hasta 60 caracteres.</p></div>
+<textarea class="note" id="note" name="note" maxlength="60" rows="2" aria-describedby="note-help{{if .NoteError}} mood-error{{end}}"{{if .NoteError}} aria-invalid="true" autofocus{{end}}>{{.MoodNote}}</textarea>
+<p class="help" id="note-help">Hasta 60 caracteres.</p></div>
 <div class="actions"><button type="submit">Guardar</button></div>
 </form>
-{{with .Error}}<p role="alert">{{.}}</p>{{end}}
+{{with .Error}}<p role="alert" id="mood-error">{{.}}</p>{{end}}
 </div></section>
 
 {{if or .CanUploadPhoto .PhotoURL}}<section class="box" id="foto"><h2 class="bar">Tu foto</h2><div class="inner">
 {{if eq .Notice.Box "foto"}}<p class="ok" role="status">{{.Notice.Text}}</p>{{end}}
 {{if .PhotoURL}}<img src="{{.PhotoURL}}" width="{{.PhotoWidth}}" height="{{.PhotoHeight}}" alt="Tu foto actual">
-{{end}}{{if .CanUploadPhoto}}{{if .PhotoChangedToday}}<p class="help">Ya cambiaste tu foto hoy. Mañana podés subir otra.</p>
+{{end}}{{if .CanUploadPhoto}}{{if .PhotoChangedToday}}<p class="help">Ya cambiaste tu foto hoy. {{if .PhotoURL}}Si la quitás, vas a poder subir otra recién mañana.{{else}}Mañana podés subir otra.{{end}}</p>
 {{else}}<form method="post" action="/photo" enctype="multipart/form-data">
 <div class="field"><label for="photo">Elegí una foto</label>
-<input type="file" id="photo" name="photo" accept="image/jpeg,image/png" required>
-<p class="help">Una por día. JPG o PNG.</p></div>
+<input type="file" id="photo" name="photo" accept="image/jpeg,image/png" required
+aria-describedby="photo-help{{if .PhotoError}} photo-error{{end}}"{{if .PhotoError}} aria-invalid="true"{{if not .NoteError}} autofocus{{end}}{{end}}>
+<p class="help" id="photo-help">Una por día. JPG o PNG.</p></div>
 <div class="actions"><button type="submit">Subir foto</button></div>
 </form>
 {{end}}{{end}}{{if .PhotoURL}}<form method="post" action="/photo/remove">
 <div class="actions"><button class="quiet" type="submit">Sacar foto</button></div>
 </form>
-{{end}}{{with .PhotoError}}<p role="alert">{{.}}</p>{{end}}
+{{end}}{{with .PhotoError}}<p role="alert" id="photo-error">{{.}}</p>{{end}}
 </div></section>
 {{end}}
 <section class="box" id="libro"><h2 class="bar">Tu libro de visitas</h2>
 {{if eq .Notice.Box "libro"}}<div class="inner"><p class="ok" role="status">{{.Notice.Text}}</p></div>
 {{end}}{{if .Guestbook}}<ul class="entries">
 {{range .Guestbook}}<li{{if .Hidden}} class="hidden"{{end}}>
-<p class="meta"><a href="{{.AuthorURL}}">{{.AuthorHandle}}</a> · {{.Date}}{{if .Hidden}} <span class="tag">oculto</span>{{end}}</p>
+<p class="meta" id="meta-{{.ID}}"><a href="{{.AuthorURL}}">{{.AuthorHandle}}</a> · {{.Date}}{{if .Hidden}} <span class="tag">oculto</span>{{end}}</p>
 {{if .Hidden}}<form method="post" action="/guestbook/entries/{{.ID}}/show">
-<button class="quiet" type="submit">Mostrar</button>
+<button class="quiet" type="submit" aria-describedby="meta-{{.ID}}">Mostrar</button>
 </form>{{else}}<form method="post" action="/guestbook/entries/{{.ID}}/hide">
-<button class="quiet" type="submit">Ocultar</button>
+<button class="quiet" type="submit" aria-describedby="meta-{{.ID}}">Ocultar</button>
 </form>{{end}}
 <p class="text">{{.Body}}</p>
 </li>
@@ -74,7 +75,7 @@
 
 <section class="box" id="estilo"><h2 class="bar">Tu estilo</h2>
 {{if eq .Notice.Box "estilo"}}<div class="inner"><p class="ok" role="status">{{.Notice.Text}}</p></div>
-{{end}}<details class="fold"{{if .Style.Open}} open{{end}}><summary>Colores y tipografías <span class="st {{if .Style.Custom}}own{{else}}muted{{end}}">{{if .Style.Custom}}Personalizado{{else}}Por defecto{{end}}</span></summary>
+{{end}}<details class="fold"{{if .Style.Open}} open{{end}}><summary><span class="fold-title">Colores y tipografías</span> <span class="st {{if .Style.Custom}}own{{else}}muted{{end}}">{{if .Style.Custom}}Personalizado{{else}}Por defecto{{end}}</span></summary>
 <div class="inner">
 <form method="post" action="/style">
 <p class="help">Los colores y tipografías por defecto cambian según cómo estás.</p>
@@ -90,7 +91,7 @@
 <div class="check"><label><input type="checkbox" name="own_mood_box" value="no"{{if .Style.KeepsMoodBox}} checked{{end}}> El recuadro «cómo estoy» usa los colores de tu estado</label></div>
 <div class="actions"><button name="action" value="preview">Ver cómo queda</button><button class="quiet" name="action" value="publish">Publicar</button></div>
 </form>
-{{with .Style.Error}}<p role="alert">{{.}}</p>{{end}}
+{{with .Style.Error}}<p role="alert" id="style-error">{{.}}</p>{{end}}
 </div>
 </details></section>
 
@@ -99,11 +100,12 @@
 {{if eq .Notice.Box "nombre"}}<p class="ok" role="status">{{.Notice.Text}}</p>{{end}}
 <form method="post" action="/name">
 <div class="field"><label for="name">Tu nombre</label>
-<input type="text" id="name" name="name" value="{{.DisplayName}}">
-<p class="help">Así te ven en tu página. Podés dejarlo vacío.</p></div>
+<input type="text" id="name" name="name" value="{{.DisplayName}}" autocomplete="nickname"
+aria-describedby="name-help{{if .NameError}} name-error{{end}}"{{if .NameError}} aria-invalid="true"{{if not (or .NoteError .PhotoError)}} autofocus{{end}}{{end}}>
+<p class="help" id="name-help">Así te ven en tu página. Podés dejarlo vacío.</p></div>
 <div class="actions"><button type="submit">Guardar nombre</button></div>
 </form>
-{{with .NameError}}<p role="alert">{{.}}</p>{{end}}
+{{with .NameError}}<p role="alert" id="name-error">{{.}}</p>{{end}}
 </div>
 <p class="back"><a href="/account/delete">Borrar mi cuenta</a></p>
 </div></section>

@@ -110,7 +110,7 @@ body {
 	box-sizing: border-box;
 	padding: 18px 10px 28px;
 	color: var(--s-text);
-	font: 15px/1.55 var(--s-font-body);
+	font: 0.9375rem/1.55 var(--s-font-body);
 	background-color: var(--s-bg);
 	background-image: repeating-linear-gradient(45deg,
 		color-mix(in oklab, var(--s-name) 8%, transparent) 0 2px, transparent 2px 8px);
@@ -186,6 +186,11 @@ a:focus-visible {
 	border-bottom: 1px solid var(--rule);
 }
 
+/* The name is a flex item: without this a long word widens the page. */
+.blk-identity > div:last-child {
+	min-width: 0;
+}
+
 .blk-frame {
 	flex: none;
 	width: 76px;
@@ -194,7 +199,7 @@ a:focus-visible {
 	place-items: center;
 	background: var(--s-sheet);
 	border: 3px double var(--s-name);
-	font: bold 40px/1 var(--s-font-head);
+	font: bold 2.5rem/1 var(--s-font-head);
 	color: var(--s-name);
 }
 
@@ -202,14 +207,14 @@ a:focus-visible {
 	margin: 0;
 	min-width: 0;
 	overflow-wrap: anywhere;
-	font: bold clamp(34px, 10vw, 46px)/1 var(--s-font-head);
+	font: bold clamp(2.125rem, 10vw, 2.875rem)/1 var(--s-font-head);
 	letter-spacing: -0.01em;
 	color: var(--s-name);
 }
 
 .blk-address {
 	margin: 6px 0 0;
-	font-size: 12px;
+	font-size: 0.75rem;
 	color: var(--s-text-soft);
 	overflow-wrap: anywhere;
 }
@@ -244,7 +249,7 @@ a:focus-visible {
 	/* Period bevel: a light top edge and a dark bottom edge, as on 2004 title bars. */
 	border-top: 1px solid color-mix(in oklab, var(--s-bar-bg) 55%, var(--s-sheet));
 	border-bottom: 1px solid color-mix(in oklab, var(--s-bar-bg) 70%, black);
-	font: bold 15px/1.35 var(--s-font-head);
+	font: bold 0.9375rem/1.35 var(--s-font-head);
 }
 
 .blk-inner {
@@ -255,7 +260,7 @@ a:focus-visible {
  * the owner chose. */
 .blk-mood-label {
 	margin: 0;
-	font: bold 19px/1.25 var(--s-font-head);
+	font: bold 1.1875rem/1.25 var(--s-font-head);
 	color: var(--mood-fg);
 }
 
@@ -293,7 +298,7 @@ body.own-mood-box .blk-mood-label {
 
 .blk-guestbook-meta {
 	margin: 0;
-	font-size: 12px;
+	font-size: 0.75rem;
 	color: var(--s-text-soft);
 }
 
@@ -311,6 +316,7 @@ body.own-mood-box .blk-mood-label {
 
 .blk-sign {
 	display: block;
+	overflow-wrap: anywhere;
 	padding: 9px 10px;
 	background: var(--tint);
 	border-top: 1px solid var(--rule);
@@ -325,7 +331,7 @@ body.own-mood-box .blk-mood-label {
 
 .blk-legal {
 	margin: 4px 12px 14px;
-	font-size: 12px;
+	font-size: 0.75rem;
 	color: var(--s-text-soft);
 	text-align: right;
 }
@@ -336,7 +342,7 @@ body.own-mood-box .blk-mood-label {
 	}
 
 	.blk-name {
-		font-size: clamp(34px, 10vw, 64px);
+		font-size: clamp(2.125rem, 10vw, 4rem);
 	}
 }
 

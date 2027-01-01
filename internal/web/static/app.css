@@ -38,7 +38,7 @@ body {
   padding: 0 10px 32px;
   color: var(--ink);
   background: var(--tint);
-  font: 15px/1.5 Verdana, Geneva, "DejaVu Sans", sans-serif;
+  font: 0.9375rem/1.5 Verdana, Geneva, "DejaVu Sans", sans-serif;
 }
 a { color: var(--mood-fg); text-underline-offset: .15em; }
 
@@ -49,7 +49,7 @@ a { color: var(--mood-fg); text-underline-offset: .15em; }
 /* The wordmark: the favicon next to the name, the same file, so the tab and
    the page header show one mark. */
 .mark { display: inline-flex; align-items: center; gap: 7px;
-  font: bold 17px/1 "Trebuchet MS", "Lucida Grande", sans-serif;
+  font: bold 1.0625rem/1 "Trebuchet MS", "Lucida Grande", sans-serif;
   color: var(--mood-fg); text-decoration: none; letter-spacing: -.01em; }
 .mark img { flex: none; width: 20px; height: 20px; }
 .top form { margin: 0; }
@@ -57,14 +57,14 @@ a { color: var(--mood-fg); text-underline-offset: .15em; }
 .sheet { max-width: 30rem; margin: 0 auto; background: var(--paper);
   border: 1px solid var(--mood-fg); }
 .sheet > h1 { margin: 0; padding: 18px 16px 14px; border-bottom: 1px solid var(--rule);
-  font: bold 24px/1.15 "Trebuchet MS", "Lucida Grande", sans-serif; color: var(--mood-fg);
+  font: bold 1.5rem/1.15 "Trebuchet MS", "Lucida Grande", sans-serif; color: var(--mood-fg);
   overflow-wrap: anywhere; }
 .body { padding: 14px 16px 18px; }
 .body > p, .inner > p { margin: 0 0 10px; max-width: 60ch; }
 .body > p:last-child, .inner > p:last-child { margin-bottom: 0; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .muted { color: var(--ink-soft); }
-.pageurl { font-size: 13px; overflow-wrap: anywhere; }
+.pageurl { font-size: 0.8125rem; overflow-wrap: anywhere; }
 .body.flush { padding-bottom: 0; }
 .body > p.back, .inner > p.back { margin-top: 14px; }
 
@@ -73,43 +73,43 @@ a { color: var(--mood-fg); text-underline-offset: .15em; }
 .bar { margin: 0; padding: 3px 8px; background: var(--mood-fg); color: var(--paper);
   border-top: 1px solid color-mix(in oklab, var(--mood-fg) 55%, var(--paper));
   border-bottom: 1px solid color-mix(in oklab, var(--mood-fg) 70%, black);
-  font: bold 15px/1.35 "Trebuchet MS", "Lucida Grande", sans-serif; }
+  font: bold 0.9375rem/1.35 "Trebuchet MS", "Lucida Grande", sans-serif; }
 .inner { padding: 12px 10px 14px; }
 .sheet > .box:last-child { margin-bottom: 16px; }
 
 /* Forms: native controls, 16px text so phones don't zoom. */
 form { margin: 0; }
-label, legend { display: block; margin: 0 0 4px; font-weight: bold; font-size: 13px; }
+label, legend { display: block; margin: 0 0 4px; font-weight: bold; font-size: 0.8125rem; }
 .field + .field, fieldset + .field { margin-top: 12px; }
 input[type="text"], input[type="email"], textarea {
   display: block; width: 100%; padding: 8px 10px; margin: 0;
-  font: 16px/1.4 Verdana, Geneva, "DejaVu Sans", sans-serif; color: var(--ink);
+  font: 1rem/1.4 Verdana, Geneva, "DejaVu Sans", sans-serif; color: var(--ink);
   background: var(--paper); border: 1px solid var(--line); border-radius: 0; }
 textarea { resize: vertical; min-height: 7.5em; }
-.help { margin: 4px 0 0; font-size: 13px; color: var(--ink-soft); }
+.help { margin: 4px 0 0; overflow-wrap: anywhere; font-size: 0.8125rem; color: var(--ink-soft); }
 .actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
 button {
   min-height: 44px; padding: 8px 18px; cursor: pointer;
-  font: bold 15px/1.2 "Trebuchet MS", "Lucida Grande", sans-serif;
+  font: bold 0.9375rem/1.2 "Trebuchet MS", "Lucida Grande", sans-serif;
   color: var(--paper); background: var(--mood-fg); border-radius: 0;
   border: 1px solid color-mix(in oklab, var(--mood-fg) 70%, black);
   border-top-color: color-mix(in oklab, var(--mood-fg) 55%, var(--paper)); }
 button:hover { background: color-mix(in oklab, var(--mood-fg) 85%, black); }
 button:active { transform: translateY(1px); }
 /* Secondary: small actions inside lists and the top bar. */
-button.quiet { min-height: 32px; padding: 4px 10px; font-size: 13px;
-  color: var(--mood-fg); background: var(--paper); border: 1px solid var(--rule); }
+button.quiet { min-height: 32px; padding: 4px 10px; font-size: 0.8125rem;
+  color: var(--mood-fg); background: var(--paper); border: 1px solid var(--line); }
 button.quiet:hover { background: var(--tint); }
 
 :focus-visible { outline: 2px dashed var(--mood-fg); outline-offset: 3px; }
 input:focus-visible, textarea:focus-visible { outline-offset: 1px; border-color: var(--mood-fg); }
 
-[role="alert"] { margin: 12px 0 0; padding: 8px 10px; font-size: 14px;
+[role="alert"] { margin: 12px 0 0; padding: 8px 10px; font-size: 0.875rem;
   color: var(--danger); background: var(--danger-bg); border: 1px solid var(--danger); }
 
 /* Calm "saved" notice, shown as first child of .inner or .body. */
-.ok { margin: 0 0 12px; padding: 8px 10px; font-size: 14px;
+.ok { margin: 0 0 12px; padding: 8px 10px; font-size: 0.875rem;
   color: var(--mood-fg); background: var(--tint);
   border: 1px solid var(--rule); border-left: 4px solid var(--mood-fg); }
 
@@ -117,7 +117,7 @@ input:focus-visible, textarea:focus-visible { outline-offset: 1px; border-color:
 fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .moods { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 6px; }
 .moods label { display: flex; align-items: center; gap: 8px; margin: 0; padding: 7px 8px;
-  font-weight: normal; font-size: 14px; cursor: pointer;
+  font-weight: normal; font-size: 0.875rem; cursor: pointer;
   color: var(--mood-fg); background: var(--mood-bg); border: 1px solid transparent; }
 .moods input { margin: 0; accent-color: var(--mood-fg); width: 16px; height: 16px; }
 .moods label:has(:checked) { border-color: var(--mood-fg); font-weight: bold; }
@@ -125,18 +125,18 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .moods input:focus-visible { outline: none; }
 
 .now { margin: 0 0 12px; }
-.now strong { font: bold 19px/1.25 "Trebuchet MS", "Lucida Grande", sans-serif; color: var(--mood-fg); }
+.now strong { font: bold 1.1875rem/1.25 "Trebuchet MS", "Lucida Grande", sans-serif; color: var(--mood-fg); }
 
 /* Guestbook moderation list. */
 ul.entries { list-style: none; margin: 0; padding: 0; }
 .entries li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 10px; align-items: start; }
 .entries li + li { border-top: 1px dotted var(--rule); }
-.entries .meta { margin: 0; font-size: 12px; color: var(--ink-soft); overflow-wrap: anywhere; }
+.entries .meta { margin: 0; font-size: 0.75rem; color: var(--ink-soft); overflow-wrap: anywhere; }
 .entries .meta a { font-weight: bold; }
 .entries .text { margin: 2px 0 0; white-space: pre-line; overflow-wrap: anywhere; grid-column: 1; }
 .entries form { grid-column: 2; grid-row: 1 / span 2; }
 .entries li.hidden .text { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--rule); }
-.tag { font-size: 11px; padding: 0 4px; border: 1px solid var(--rule); color: var(--ink-soft); }
+.tag { font-size: 0.6875rem; padding: 0 4px; border: 1px solid var(--rule); color: var(--ink-soft); }
 
 @media (prefers-reduced-motion: no-preference) {
   a, button { transition: background-color .15s ease-out, color .15s ease-out; }
@@ -145,7 +145,7 @@ ul.entries { list-style: none; margin: 0; padding: 0; }
 .inner img { max-width: 100%; height: auto; display: block; }
 
 /* Checkbox with its sentence beside it, in normal weight. */
-.check label { display: flex; align-items: flex-start; gap: 8px; font-weight: normal; font-size: 14px; }
+.check label { display: flex; align-items: flex-start; gap: 8px; font-weight: normal; font-size: 0.875rem; }
 .check input { flex: none; margin: 3px 0 0; width: 16px; height: 16px; accent-color: var(--mood-fg); }
 
 /* "Tu estilo": one row per colour or typeface. The label is the row's name,
@@ -159,34 +159,34 @@ ul.entries { list-style: none; margin: 0; padding: 0; }
 .slot-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
 input[type="color"] { flex: none; width: 44px; height: 32px; padding: 0 2px; margin: 0;
   border: 1px solid var(--line); background: var(--paper); border-radius: 0; }
-.hex { font: 13px/1 "Courier New", monospace; color: var(--ink-soft); }
-.st { font-size: 12px; }
+.hex { font: 0.8125rem/1 "Courier New", monospace; color: var(--ink-soft); }
+.st { font-size: 0.75rem; }
 .st.own { font-weight: bold; color: var(--mood-fg); }
-select { min-height: 36px; max-width: 13rem; padding: 0 6px; font: 16px/1.4 Verdana, Geneva, "DejaVu Sans", sans-serif;
+select { min-height: 36px; min-width: 0; max-width: min(13rem, 100%); padding: 0 6px; font: 1rem/1.4 Verdana, Geneva, "DejaVu Sans", sans-serif;
   color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 0; }
 select:focus-visible, input[type="color"]:focus-visible { outline-offset: 1px; border-color: var(--mood-fg); }
 .slots + .check { margin-top: 10px; padding-top: 10px; border-top: 1px dotted var(--rule); }
 
 /* Privacy and terms: running text with section headings. */
-.prose h2 { margin: 18px 0 6px; font: bold 15px/1.35 "Trebuchet MS", "Lucida Grande", sans-serif; }
+.prose h2 { margin: 18px 0 6px; font: bold 0.9375rem/1.35 "Trebuchet MS", "Lucida Grande", sans-serif; }
 .prose h2:first-child { margin-top: 0; }
 .prose ul { margin: 0 0 10px; padding-left: 20px; max-width: 60ch; }
 .prose li { margin-bottom: 4px; }
 .prose > p { margin: 0 0 10px; max-width: 60ch; }
 
 /* The quiet legal links under the sheet. */
-.legal { max-width: 30rem; margin: 0 auto; padding: 4px 2px 20px; font-size: 12px; color: var(--ink-soft); }
+.legal { max-width: 30rem; margin: 0 auto; padding: 4px 2px 20px; font-size: 0.75rem; color: var(--ink-soft); }
 
 /* The photo picker: the native control, with its button dressed as button.quiet. */
-input[type="file"] { display: block; max-width: 100%; font-size: 13px; color: var(--ink-soft); }
-input[type="file"]::file-selector-button { font: bold 13px/1.2 "Trebuchet MS", "Lucida Grande", sans-serif;
+input[type="file"] { display: block; max-width: 100%; font-size: 0.8125rem; color: var(--ink-soft); }
+input[type="file"]::file-selector-button { font: bold 0.8125rem/1.2 "Trebuchet MS", "Lucida Grande", sans-serif;
   min-height: 32px; border-radius: 0; margin-right: 10px; padding: 4px 10px; cursor: pointer;
-  color: var(--mood-fg); background: var(--paper); border: 1px solid var(--rule); }
+  color: var(--mood-fg); background: var(--paper); border: 1px solid var(--line); }
 input[type="file"]::file-selector-button:hover { background: var(--tint); }
 input[type="file"]:focus-visible { outline: 2px dashed var(--mood-fg); outline-offset: 3px; }
 
 /* The landing page. */
-.lead { margin: 0 0 12px; font-size: 16px; }
+.lead { margin: 0 0 12px; font-size: 1rem; }
 .features { margin: 0 0 4px; padding: 0; list-style: none; }
 .features li { position: relative; padding: 6px 0 6px 22px; border-top: 1px dotted var(--rule); }
 .features li:first-child { border-top: 0; }
@@ -200,25 +200,30 @@ input[type="file"]:focus-visible { outline: 2px dashed var(--mood-fg); outline-o
 .jump { position: sticky; top: 0; z-index: 1; display: flex; gap: 14px;
   overflow-x: auto; white-space: nowrap; /* one row, always: a sticky bar must stay small */
   margin: 0; padding: 8px 14px; background: var(--paper); border-bottom: 1px solid var(--rule);
-  font-size: 13px; }
+  font-size: 0.8125rem; }
 .jump a { font-weight: bold; text-decoration: none; }
 .jump a:hover, .jump a:focus-visible { text-decoration: underline; }
 /* Jumps, and focus moving through the forms, land below the sticky bar
    (WCAG 2.4.11 Focus Not Obscured), only on pages that have one. */
-html:has(.jump) { scroll-padding-top: 48px; }
+html:has(.jump) { scroll-padding-top: 3rem; }
 
 /* Folding a box: native <details>, so it works without JavaScript. */
-details.fold > summary { display: flex; align-items: center; gap: 8px;
+details.fold > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
   padding: 10px; cursor: pointer; list-style: none; font-weight: bold; color: var(--mood-fg); }
 details.fold > summary::-webkit-details-marker { display: none; }
 /* The marker sits right before the label, not at the far edge, and is drawn
    with no text, so screen readers hear only the label and the native
    expanded/collapsed state. Points right when closed, down when open. */
-details.fold > summary::before { content: ""; flex: none; width: .6em; height: .6em;
+details.fold > summary .fold-title::before { content: ""; display: inline-block; width: .6em; height: .6em;
+  margin-right: 8px; vertical-align: middle;
   background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-details.fold[open] > summary::before { rotate: 90deg; }
+details.fold[open] > summary .fold-title::before { rotate: 90deg; }
 @media (prefers-reduced-motion: no-preference) {
-  details.fold > summary::before { transition: rotate .15s ease-out; }
+  details.fold > summary .fold-title::before { transition: rotate .15s ease-out; }
+}
+/* The marker is a background, which forced colours would paint away. */
+@media (forced-colors: active) {
+  details.fold > summary .fold-title::before { background: CanvasText; }
 }
 details.fold > summary .st { margin-left: auto; font-weight: normal; }
 details.fold[open] > summary { border-bottom: 1px dotted var(--rule); }
@@ -229,8 +234,11 @@ textarea.note { min-height: 0; resize: none; }
 /* The sign page: say whose book this is, like their page does. */
 .signhead { display: flex; gap: 10px; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--rule);
   background: var(--tint); }
+/* A long name with no spaces must wrap, not widen the page. */
+.signhead > div { min-width: 0; }
+.signhead strong, .signhead span { overflow-wrap: anywhere; }
 .signhead .frame { flex: none; display: grid; place-items: center; width: 48px; height: 48px;
   background: var(--paper); border: 3px double var(--mood-fg);
-  font: bold 24px/1 "Trebuchet MS", "Lucida Grande", sans-serif; color: var(--mood-fg); }
-.signhead strong { display: block; font: bold 22px/1.1 "Trebuchet MS", "Lucida Grande", sans-serif; color: var(--mood-fg); }
-.signhead span { font-size: 12px; color: var(--ink-soft); }
+  font: bold 1.5rem/1 "Trebuchet MS", "Lucida Grande", sans-serif; color: var(--mood-fg); }
+.signhead strong { display: block; font: bold 1.375rem/1.1 "Trebuchet MS", "Lucida Grande", sans-serif; color: var(--mood-fg); }
+.signhead span { font-size: 0.75rem; color: var(--ink-soft); }

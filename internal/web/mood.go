@@ -44,7 +44,9 @@ func (s *Server) handleMoodSubmit(w http.ResponseWriter, r *http.Request) {
 		case errors.Is(err, mood.ErrInvalidMood):
 			s.renderAppHome(w, r, http.StatusUnprocessableEntity, u, "Elegí uno de los estados de la lista.")
 		case errors.Is(err, mood.ErrInvalidNote):
-			s.renderAppHome(w, r, http.StatusUnprocessableEntity, u, "La nota puede tener hasta 60 caracteres, en una sola línea.")
+			s.renderAppHomeMessages(w, r, http.StatusUnprocessableEntity, u, homeMessages{
+				Mood: "La nota puede tener hasta 60 caracteres, en una sola línea.", NoteError: true,
+			})
 		default:
 			s.Logger.ErrorContext(r.Context(), "set mood", slog.String("error", err.Error()))
 			s.renderError(w, r, http.StatusInternalServerError)

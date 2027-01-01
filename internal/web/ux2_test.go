@@ -74,9 +74,9 @@ func TestDashboard_StyleFoldSummaryStatus(t *testing.T) {
 	e := newPhotoEnv(t)
 	c := e.signUp(t, "ana@example.com", "ana", false)
 
-	wantContains(t, e.home(t, c), `Colores y tipografías <span class="st muted">Por defecto</span>`)
+	wantContains(t, e.home(t, c), `<span class="fold-title">Colores y tipografías</span> <span class="st muted">Por defecto</span>`)
 	e.publish(t, c, "none", with("c_bg", "#ff00cc"))
-	wantContains(t, e.home(t, c), `Colores y tipografías <span class="st own">Personalizado</span>`)
+	wantContains(t, e.home(t, c), `<span class="fold-title">Colores y tipografías</span> <span class="st own">Personalizado</span>`)
 }
 
 func TestDashboard_JumpBarMatchesTheBoxes(t *testing.T) {
@@ -116,9 +116,9 @@ func TestDashboard_NoteIsATwoLineTextarea(t *testing.T) {
 	c := e.signUp(t, "ana@example.com", "ana", false)
 
 	wantContains(t, e.home(t, c),
-		`<textarea class="note" id="note" name="note" maxlength="60" rows="2">`,
+		`<textarea class="note" id="note" name="note" maxlength="60" rows="2" aria-describedby="note-help">`,
 		`<label for="note">Una nota (opcional)</label>`,
-		`<p class="help">Hasta 60 caracteres.</p>`)
+		`<p class="help" id="note-help">Hasta 60 caracteres.</p>`)
 }
 
 func TestMoodSubmit_NoteLineBreaksBecomeSpaces(t *testing.T) {
