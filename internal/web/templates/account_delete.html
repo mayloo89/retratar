@@ -17,12 +17,12 @@
 <p>Esto borra para siempre tu página, tu estado y su historial, tu foto, las firmas de tu libro de visitas y las firmas que dejaste en libros de otras personas. No se puede deshacer.</p>
 {{with .Handle}}<p>Tu dirección {{.}}.retrat.ar va a quedar reservada 90 días, para que nadie pueda hacerse pasar por vos, y después se libera.</p>
 {{end}}<form method="post" action="/account/delete">
-<div class="field check"><label><input type="checkbox" name="confirm" value="yes" required>
+<div class="field check"><label><input type="checkbox" name="confirm" value="yes" required{{if .Error}} aria-invalid="true" aria-describedby="confirm-error" autofocus{{end}}>
 Entiendo que no se puede deshacer</label></div>
 <div class="actions"><button type="submit">Borrar mi cuenta para siempre</button>
 <a href="/">No, volver</a></div>
 </form>
-{{with .Error}}<p role="alert">{{.}}</p>{{end}}
+{{with .Error}}<p role="alert" id="confirm-error">{{.}}</p>{{end}}
 </div>
 </main>
 </body>

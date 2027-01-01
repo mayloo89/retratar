@@ -14,15 +14,16 @@
 <main class="sheet">
 <h1>Elegí tu dirección</h1>
 <div class="body">
-<p>Va a ser la dirección de tu página: https://<nombre>.retrat.ar. Usá minúsculas, números y guiones.</p>
+<p id="handle-help">Va a ser la dirección de tu página: https://tunombre.retrat.ar. Usá minúsculas, números y guiones.</p>
 <form method="post" action="/handle">
 <div class="field"><label for="handle">Tu dirección</label>
-<input type="text" id="handle" name="handle" value="{{.Handle}}" required></div>
-<div class="field check"><label><input type="checkbox" name="adult" value="yes" required>
-Tengo 18 años o más y acepto los <a href="/terms">Términos</a> y la <a href="/privacy">Política de privacidad</a>.</label></div>
+<input type="text" id="handle" name="handle" value="{{.Handle}}" required autocorrect="off" autocapitalize="none" spellcheck="false"
+aria-describedby="handle-help{{if and .Error (not .AdultError)}} handle-error{{end}}"{{if and .Error (not .AdultError)}} aria-invalid="true" autofocus{{end}}></div>
+<div class="field check"><label><input type="checkbox" name="adult" value="yes" required{{if .AdultError}} aria-invalid="true" aria-describedby="handle-error" autofocus{{end}}>
+<span>Tengo 18 años o más y acepto los <a href="/terms">Términos</a> y la <a href="/privacy">Política de privacidad</a>.</span></label></div>
 <div class="actions"><button type="submit">Quiero esta</button></div>
 </form>
-{{with .Error}}<p role="alert">{{.}}</p>{{end}}
+{{with .Error}}<p role="alert" id="handle-error">{{.}}</p>{{end}}
 </div>
 </main>
 <footer class="legal"><a href="/privacy">Privacidad</a> · <a href="/terms">Términos</a></footer>

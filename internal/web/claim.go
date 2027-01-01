@@ -13,6 +13,8 @@ type claimHandleData struct {
 	Error string
 	// Handle is what was typed, kept when the form is shown again.
 	Handle string
+	// AdultError puts Error on the 18+ checkbox instead of the address field.
+	AdultError bool
 }
 
 // msgAdultRequired is shown when the 18+ and terms checkbox was not ticked.
@@ -53,7 +55,7 @@ func (s *Server) handleClaimSubmit(w http.ResponseWriter, r *http.Request) {
 	// Only exactly "yes" counts.
 	if r.FormValue("adult") != "yes" {
 		s.renderTemplate(w, http.StatusUnprocessableEntity, "claim_handle.html",
-			claimHandleData{Error: msgAdultRequired, Handle: handle})
+			claimHandleData{Error: msgAdultRequired, Handle: handle, AdultError: true})
 		return
 	}
 
@@ -62,10 +64,10 @@ func (s *Server) handleClaimSubmit(w http.ResponseWriter, r *http.Request) {
 		switch {
 		case errors.Is(err, user.ErrInvalidHandle):
 			s.renderTemplate(w, http.StatusUnprocessableEntity, "claim_handle.html",
-				claimHandleData{Error: "Usá solo minúsculas, números y guiones."})
+				claimHandleData{Error: "Usá solo minúsculas, números y guiones.", Handle: handle})
 		case errors.Is(err, user.ErrHandleTaken):
 			s.renderTemplate(w, http.StatusConflict, "claim_handle.html",
-				claimHandleData{Error: "Esa dirección ya está tomada. Probá otra."})
+				claimHandleData{Error: "Esa dirección ya está tomada. Probá otra.", Handle: handle})
 		case errors.Is(err, user.ErrHandleAlreadySet):
 			// Already claimed by a previous request — nothing left to do but
 			// send them where a claimed account belongs.

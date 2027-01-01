@@ -53,6 +53,8 @@ type appHomeData struct {
 	MoodNote    string
 	MoodOptions []moodOption
 	Error       string
+	// NoteError says Error is about the note, so its field is marked.
+	NoteError bool
 
 	// CanUploadPhoto shows the "Tu foto" box; only allowlisted accounts see
 	// it. PhotoURL is the app-host path of the current photo, empty when
@@ -190,6 +192,8 @@ func (s *Server) renderAppHomeErrors(w http.ResponseWriter, r *http.Request, sta
 // appears next to its own form.
 type homeMessages struct {
 	Mood, Name, Photo, Style string
+	// NoteError says Mood is about the note, not the chosen mood.
+	NoteError bool
 	// Draft is a style the owner has not published, to show in the "Tu estilo"
 	// box in place of the stored one. Nil means the stored style.
 	Draft *style.Style
@@ -201,7 +205,7 @@ type homeMessages struct {
 func (s *Server) renderAppHomeMessages(w http.ResponseWriter, r *http.Request, status int, u user.User, msgs homeMessages) {
 	data := appHomeData{
 		Handle: u.Handle, DisplayName: u.DisplayName,
-		NameError: msgs.Name, Error: msgs.Mood, PhotoError: msgs.Photo,
+		NameError: msgs.Name, Error: msgs.Mood, NoteError: msgs.NoteError, PhotoError: msgs.Photo,
 		CanUploadPhoto: u.CanUploadPhotos,
 		Notice:         msgs.Notice,
 	}
