@@ -26,17 +26,17 @@
 <p>Todavía no elegiste cómo estás.</p>
 {{end}}
 <form method="post" action="/mood">
-<fieldset><legend>¿Cómo estás?</legend>
+<fieldset{{if and .Error (not .NoteError)}} aria-describedby="mood-error"{{end}}><legend>¿Cómo estás?</legend>
 <div class="moods">
 {{range .MoodOptions}}<label class="mood-{{.Key}}"><input type="radio" name="mood_key" value="{{.Key}}"{{if .Selected}} checked{{end}} required>{{.Label}}</label>
 {{end}}</div>
 </fieldset>
 <div class="field"><label for="note">Una nota (opcional)</label>
-<textarea class="note" id="note" name="note" maxlength="60" rows="2" aria-describedby="note-help{{if .Error}} note-error{{end}}"{{if .Error}} aria-invalid="true" autofocus{{end}}>{{.MoodNote}}</textarea>
+<textarea class="note" id="note" name="note" maxlength="60" rows="2" aria-describedby="note-help{{if .NoteError}} mood-error{{end}}"{{if .NoteError}} aria-invalid="true" autofocus{{end}}>{{.MoodNote}}</textarea>
 <p class="help" id="note-help">Hasta 60 caracteres.</p></div>
 <div class="actions"><button type="submit">Guardar</button></div>
 </form>
-{{with .Error}}<p role="alert" id="note-error">{{.}}</p>{{end}}
+{{with .Error}}<p role="alert" id="mood-error">{{.}}</p>{{end}}
 </div></section>
 
 {{if or .CanUploadPhoto .PhotoURL}}<section class="box" id="foto"><h2 class="bar">Tu foto</h2><div class="inner">
@@ -46,7 +46,7 @@
 {{else}}<form method="post" action="/photo" enctype="multipart/form-data">
 <div class="field"><label for="photo">Elegí una foto</label>
 <input type="file" id="photo" name="photo" accept="image/jpeg,image/png" required
-aria-describedby="photo-help{{if .PhotoError}} photo-error{{end}}"{{if .PhotoError}} aria-invalid="true"{{if not .Error}} autofocus{{end}}{{end}}>
+aria-describedby="photo-help{{if .PhotoError}} photo-error{{end}}"{{if .PhotoError}} aria-invalid="true"{{if not .NoteError}} autofocus{{end}}{{end}}>
 <p class="help" id="photo-help">Una por día. JPG o PNG.</p></div>
 <div class="actions"><button type="submit">Subir foto</button></div>
 </form>
@@ -81,8 +81,8 @@ aria-describedby="photo-help{{if .PhotoError}} photo-error{{end}}"{{if .PhotoErr
 <p class="help">Los colores y tipografías por defecto cambian según cómo estás.</p>
 {{if .Style.Unsaved}}<p class="help">Tenés cambios sin publicar.</p>
 {{end}}<ul class="slots">
-{{range $i, $c := .Style.Colors}}<li class="slot"><label for="c_{{.Key}}">{{.Label}}</label>
-<span class="slot-ctl"><input type="color" id="c_{{.Key}}" name="c_{{.Key}}" value="{{.Hex}}" aria-describedby="st_{{.Key}}{{if and $.Style.Error (eq $i 0)}} style-error{{end}}"{{if and $.Style.Error (eq $i 0)}} aria-invalid="true"{{if not (or $.Error $.PhotoError)}} autofocus{{end}}{{end}}><span class="hex">{{.Hex}}</span><span class="st {{if .Custom}}own{{else}}muted{{end}}" id="st_{{.Key}}">{{if .Custom}}Personalizado{{else}}Por defecto{{end}}</span></span>
+{{range .Style.Colors}}<li class="slot"><label for="c_{{.Key}}">{{.Label}}</label>
+<span class="slot-ctl"><input type="color" id="c_{{.Key}}" name="c_{{.Key}}" value="{{.Hex}}" aria-describedby="st_{{.Key}}"><span class="hex">{{.Hex}}</span><span class="st {{if .Custom}}own{{else}}muted{{end}}" id="st_{{.Key}}">{{if .Custom}}Personalizado{{else}}Por defecto{{end}}</span></span>
 {{if .Custom}}<button class="quiet" name="reset" value="{{.Key}}" aria-label="Restablecer {{.Label}}">Restablecer</button>{{end}}</li>
 {{end}}{{range .Style.Fonts}}<li class="slot"><label for="{{.Field}}">{{.Label}}</label>
 <span class="slot-ctl"><select id="{{.Field}}" name="{{.Field}}" aria-describedby="st_{{.Field}}">{{range .Options}}<option value="{{.Key}}"{{if .Selected}} selected{{end}}>{{.Label}}</option>{{end}}</select><span class="st {{if .Custom}}own{{else}}muted{{end}}" id="st_{{.Field}}">{{if .Custom}}Personalizado{{else}}Por defecto{{end}}</span></span>
@@ -101,7 +101,7 @@ aria-describedby="photo-help{{if .PhotoError}} photo-error{{end}}"{{if .PhotoErr
 <form method="post" action="/name">
 <div class="field"><label for="name">Tu nombre</label>
 <input type="text" id="name" name="name" value="{{.DisplayName}}" autocomplete="nickname"
-aria-describedby="name-help{{if .NameError}} name-error{{end}}"{{if .NameError}} aria-invalid="true"{{if not (or .Error .PhotoError .Style.Error)}} autofocus{{end}}{{end}}>
+aria-describedby="name-help{{if .NameError}} name-error{{end}}"{{if .NameError}} aria-invalid="true"{{if not (or .NoteError .PhotoError)}} autofocus{{end}}{{end}}>
 <p class="help" id="name-help">Así te ven en tu página. Podés dejarlo vacío.</p></div>
 <div class="actions"><button type="submit">Guardar nombre</button></div>
 </form>

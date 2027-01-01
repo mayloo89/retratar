@@ -7,6 +7,8 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"github.com/mayloo89/retratar/internal/mood"
 )
 
 // tagWithID returns the opening tag of the element with that id.
@@ -19,6 +21,14 @@ func tagWithID(t *testing.T, body, id string) string {
 	return tag
 }
 
+// wantTargets checks that every id in an aria-describedby value is on the page.
+func wantTargets(t *testing.T, body, describedBy string) {
+	t.Helper()
+	for id := range strings.FieldsSeq(describedBy) {
+		tagWithID(t, body, id)
+	}
+}
+
 // wantRejected checks that the field is marked invalid, focused, and described
 // by its help, if it has one, and then by the error.
 func wantRejected(t *testing.T, body, id, describedBy string) {
@@ -29,7 +39,7 @@ func wantRejected(t *testing.T, body, id, describedBy string) {
 			t.Errorf("field = %q, want it to contain %q", tag, want)
 		}
 	}
-	tagWithID(t, body, id+"-error")
+	wantTargets(t, body, describedBy)
 	if n := strings.Count(body, " autofocus"); n != 1 {
 		t.Errorf("page has %d autofocus, want 1", n)
 	}
@@ -65,6 +75,7 @@ func TestForms_ClaimErrorIsTiedToTheFieldAndKeepsTheText(t *testing.T) {
 		!strings.Contains(tag, `autocorrect="off" autocapitalize="none" spellcheck="false"`) {
 		t.Errorf("handle field = %q, want the help and no text correction", tag)
 	}
+	wantTargets(t, clean, "handle-help")
 	if !strings.Contains(clean, "tunombre.retrat.ar") || strings.Contains(clean, "://.retrat.ar") {
 		t.Errorf("claim form = %q, want the example address spelled out", clean)
 	}
@@ -124,6 +135,40 @@ func TestForms_SignErrorIsTiedToTheField(t *testing.T) {
 	wantClean(t, bodyOf(t, h, http.MethodGet, "/sign/a", nil, signer))
 	body := bodyOf(t, h, http.MethodPost, "/sign/a", signForm("   "), signer)
 	wantRejected(t, body, "body", "body-help body-error")
+}
+
+func TestForms_MoodNoteErrorIsTiedToTheNote(t *testing.T) {
+	srv, _ := newLoginServer(t)
+	h := srv.Handler()
+	cookie, _ := guestbookAccount(t, srv, "a@example.com", "a")
+
+	wantClean(t, bodyOf(t, h, http.MethodGet, "/", nil, cookie))
+	body := bodyOf(t, h, http.MethodPost, "/mood", strings.NewReader(url.Values{
+		"mood_key": {string(mood.KeyFeliz)}, "note": {strings.Repeat("a", 61)},
+	}.Encode()), cookie)
+	wantRejected(t, body, "note", "note-help mood-error")
+}
+
+func TestForms_InvalidMoodDoesNotMarkTheNote(t *testing.T) {
+	srv, _ := newLoginServer(t)
+	h := srv.Handler()
+	cookie, _ := guestbookAccount(t, srv, "a@example.com", "a")
+
+	body := bodyOf(t, h, http.MethodPost, "/mood",
+		strings.NewReader(url.Values{"mood_key": {"euforico"}}.Encode()), cookie)
+	tagWithID(t, body, "mood-error")
+	if !strings.Contains(body, `<fieldset aria-describedby="mood-error">`) {
+		t.Errorf("body = %q, want the mood group described by the error", body)
+	}
+	field := tagWithID(t, body, "note")
+	if !strings.Contains(field, `aria-describedby="note-help"`) {
+		t.Errorf("note field = %q, want it described by its help only", field)
+	}
+	for _, banned := range []string{"aria-invalid", "autofocus"} {
+		if strings.Contains(body, banned) {
+			t.Errorf("body = %q, want no %q", body, banned)
+		}
+	}
 }
 
 func TestForms_DashboardNameErrorIsTiedToTheField(t *testing.T) {

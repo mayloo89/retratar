@@ -337,6 +337,12 @@ func TestStyleSubmit_InvalidInputIs422AndKeepsTheStoredStyle(t *testing.T) {
 				r := e.form(t, c, "/style", f)
 				wantStatus(t, r, http.StatusUnprocessableEntity)
 				wantContains(t, string(r.Body), `<p role="alert" id="style-error">No pudimos guardar ese estilo. Probá de nuevo.</p>`)
+				// Only a hand-made request gets here, so no control is marked.
+				for _, banned := range []string{"aria-invalid", "autofocus", ` style-error"`} {
+					if strings.Contains(string(r.Body), banned) {
+						t.Errorf("body = %q, want no %q", r.Body, banned)
+					}
+				}
 				// The box keeps showing what is stored.
 				wantContains(t, string(r.Body), `name="c_bg" value="#ff00cc"`)
 			})
