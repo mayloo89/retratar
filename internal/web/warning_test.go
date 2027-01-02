@@ -10,7 +10,8 @@ import (
 const (
 	colourWarning = "Ojo: con estos colores, el texto de tu página casi no se ve."
 	dashWarning   = `<p class="warn" id="style-warn">` + colourWarning + `</p>`
-	barWarning    = `<p class="pv-warn">` + colourWarning + `</p>`
+	barWarning    = `<p class="pv-warn" id="pv-warn">` + colourWarning + `</p>`
+	barPublish    = `<button class="pv-publish" name="action" value="publish" aria-describedby="pv-warn">Publicar</button>`
 	warnedPublish = `value="publish" aria-describedby="style-warn">Publicar</button>`
 )
 
@@ -74,7 +75,7 @@ func TestColourWarning_PreviewAndPublicPage(t *testing.T) {
 	if body := e.styleAction(t, c, "preview", nil); strings.Contains(body, "Ojo:") || strings.Contains(body, "pv-warn") {
 		t.Error("the preview of the default style is warned about")
 	}
-	wantContains(t, e.styleAction(t, c, "preview", greyOnGrey()), barWarning)
+	wantContains(t, e.styleAction(t, c, "preview", greyOnGrey()), barWarning, barPublish)
 
 	e.publish(t, c, "none", greyOnGrey())
 	r := getReply(t, e, anaHost, "/")
