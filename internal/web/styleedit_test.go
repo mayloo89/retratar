@@ -237,7 +237,8 @@ func TestStylePreview_RendersThePageWithTheDraft(t *testing.T) {
 		`<meta name="robots" content="noindex">`,
 		`<form class="pv-bar" method="post" action="/style">`,
 		`Así se va a ver tu página.`,
-		`<button class="pv-publish" name="action" value="publish">Publicar</button>`,
+		// A #ff00cc Fondo is hard to read, so the button points at the warning.
+		`<button class="pv-publish" name="action" value="publish" aria-describedby="pv-warn">Publicar</button>`,
 		`<button class="pv-edit" name="action" value="edit">Seguir cambiando</button>`,
 		`<body class="mood-feliz own-mood-box">`,
 		`domingo`,
